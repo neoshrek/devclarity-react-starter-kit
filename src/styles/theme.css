@@ -1,0 +1,102 @@
+/* ============================================================
+   devclarity.dev — Tailwind v4 CSS-First Theme
+   No tailwind.config.js needed. This file IS the config.
+   All brand tokens, animations, and base styles live here.
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ── Custom keyframes ─────────────────────────────────────── */
+@keyframes dc-slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dc-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dc-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dc-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes dc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Theme tokens ─────────────────────────────────────────── */
+@theme {
+  /* Brand */
+  --color-brand-dark:  #1C2B3A;
+  --color-brand-green: #2D6A4F;
+  --color-brand-gold:  #C9A84C;
+
+  /* Semantic — success */
+  --color-success:       #2D6A4F;
+  --color-success-light: #D1FAE5;
+  --color-success-text:  #065F46;
+
+  /* Semantic — error */
+  --color-error:         #DC2626;
+  --color-error-light:   #FEE2E2;
+  --color-error-text:    #991B1B;
+
+  /* Semantic — warning */
+  --color-warning:       #D97706;
+  --color-warning-light: #FEF3C7;
+  --color-warning-text:  #92400E;
+
+  /* Semantic — info */
+  --color-info:          #2563EB;
+  --color-info-light:    #DBEAFE;
+  --color-info-text:     #1E40AF;
+
+  /* Surfaces */
+  --color-surface:        #FFFFFF;
+  --color-surface-subtle: #F9FAFB;
+  --color-surface-muted:  #F3F4F6;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: "Fira Code", "Cascadia Code", Consolas, monospace;
+
+  /* Custom animations */
+  --animate-slide-in:  dc-slide-in 0.2s ease;
+  --animate-fade-in:   dc-fade-in 0.15s ease;
+  --animate-slide-up:  dc-slide-up 0.15s ease;
+  --animate-shimmer:   dc-shimmer 1.5s infinite;
+  --animate-spin-fast: dc-spin 0.75s linear infinite;
+}
+
+/* ── Dark mode surface overrides ──────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface:        #111827;
+    --color-surface-subtle: #1F2937;
+    --color-surface-muted:  #374151;
+  }
+}
+
+/* ── Base styles ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Decision #22: custom ring instead of outline: none */
+:focus-visible {
+  outline: 2px solid var(--color-brand-green);
+  outline-offset: 2px;
+}
+
+/* Decision #25: 44px minimum touch targets */
+button, a, [role="button"] { min-height: 44px; }
+
+/* Decision #4: Responsive base */
+img, video { max-width: 100%; height: auto; }

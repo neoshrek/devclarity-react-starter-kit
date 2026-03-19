@@ -1,0 +1,61 @@
+/* ============================================================
+   devclarity.dev — Print / Export Styles
+   Decision #38: Print and export styles
+   Import this in your app root alongside theme.css
+   ============================================================ */
+
+@media print {
+  /* Hide interactive chrome */
+  nav,
+  aside,
+  .no-print,
+  .back-to-top,
+  .toast-container,
+  .modal-overlay,
+  button:not(.print-include) {
+    display: none !important;
+  }
+
+  /* Reset backgrounds for ink saving */
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  /* Page breaks */
+  h1, h2, h3 { page-break-after: avoid; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+
+  /* Tables readable in print */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    font-size: 9pt;
+  }
+  thead { display: table-header-group; }
+
+  /* Show hrefs inline */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #666;
+  }
+  a[href^="#"]::after { content: ""; }
+
+  /* Page margins */
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
